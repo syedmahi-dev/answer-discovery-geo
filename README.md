@@ -11,6 +11,10 @@ An open-format Agent Skill for **unbranded problem-to-solution discovery**: rese
 - `scripts/validate_deliverables.py` — output quality gates.
 - `examples/` — a fictional example, labeled as sample data.
 
+## Used in the wild
+
+The question research and answer pages behind [Vendryx](https://getvendryx.com), an online store builder with a free plan, were planned with this skill.
+
 ## Installation (choose the directory your harness recognizes)
 Unzip and copy the **folder** `answer-discovery-geo` into your agent skill directory. Common possibilities (verify with your tool's current docs):
 - Claude Code: `~/.claude/skills/answer-discovery-geo/` or `.claude/skills/answer-discovery-geo/` in repo.
