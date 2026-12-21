@@ -1,61 +1,114 @@
-# Answer Discovery GEO — reusable skill (v1.0, 2026-11-02)
+# Answer Discovery GEO
 
-An open-format Agent Skill for **unbranded problem-to-solution discovery**: research real customer questions, determine whether an offering truly fits, create evidence-led answer destinations, audit search eligibility, and evaluate unbiased ChatGPT Search citation/recommendation outcomes.
+[![License: MIT](https://img.shields.io/badge/License-MIT-111827?style=flat-square)](LICENSE)
+[![Agent Skills Spec](https://img.shields.io/badge/Format-Agent%20Skills%20Spec-2563EB?style=flat-square)](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx)
+[![Python 3 Stdlib](https://img.shields.io/badge/Python-3.9%2B%20Stdlib%20Only-3776AB?style=flat-square)](scripts/)
 
-## What you receive
-- `SKILL.md` — primary skill, works with agents implementing the [Agent Skills spec](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx).
-- `references/` — question taxonomy, source mining, technical playbook, answer content, ChatGPT test protocol, sources.
-- `templates/` — input brief, research log, claim register, question map, test sheet, page brief.
-- `scripts/seed_questions.py` — *hypothesis* question generation from an offer brief (not keyword volume).
-- `scripts/site_readiness.py` — safe read-only URL/robots/HTML eligibility *heuristic*.
-- `scripts/validate_deliverables.py` — output quality gates.
-- `examples/` — a fictional example, labeled as sample data.
+An open-format **Agent Skill** for evidence-led **Generative Engine Optimization (GEO)** and unbranded problem-to-solution discovery. Instead of generating synthetic keyword spam, it guides coding and research agents to mine real buyer questions, evaluate honest product fit, architect verifiable answer pages, audit AI crawler eligibility, and run unbiased ChatGPT Search citation evaluations.
 
-## Used in the wild
+Used in production to plan the question research and answer architecture behind [Vendryx](https://getvendryx.com).
 
-The question research and answer pages behind [Vendryx](https://getvendryx.com), an online store builder with a free plan, were planned with this skill.
+---
 
-## Installation (choose the directory your harness recognizes)
-Unzip and copy the **folder** `answer-discovery-geo` into your agent skill directory. Common possibilities (verify with your tool's current docs):
-- Claude Code: `~/.claude/skills/answer-discovery-geo/` or `.claude/skills/answer-discovery-geo/` in repo.
-- Codex: `${CODEX_HOME:-$HOME/.codex}/skills/answer-discovery-geo/` (global) or `.agents/skills/answer-discovery-geo/` (repo-local).
-- Other Agent Skills-compatible tools: their documented skills directory.
+## Workflow Pipeline
 
-The official **Agent Skills specification** defines the `SKILL.md` format but does **not** guarantee that every vendor uses the same install path.
+```mermaid
+flowchart LR
+    A["1. DISCOVER (Mine Unbranded Buyer Questions & Alternatives)"] --> B["2. PLAN (Score Honest Fit & Map Minimal Answer Pages)"]
+    B --> C["3. IMPLEMENT (Draft Evidence-Led Pages & Audit SearchBot Access)"]
+    C --> D["4. EVALUATE (Baseline ChatGPT Search Citations & Validate Deliverables)"]
+```
 
-## Use it
-Tell your agent:
+### Supported Execution Modes
 
-> Use `answer-discovery-geo` in FULL mode. Our offering is [describe capabilities and proof]. Audience: [role/location/language]. Find evidence-backed unbranded questions and current alternatives; score honest fit; plan minimal useful pages, audit OpenAI SearchBot access, and establish a ChatGPT Search baseline. Don't assume invented question templates have search volume and do not assert live recommendations unless tested.
+- **`FULL`** — End-to-end research, honest-fit scoring, page briefs, technical crawlability audit, and ChatGPT Search evaluation sheet.
+- **`DISCOVER`** — Hypothesis question seeding and source mining across real buyer workflows.
+- **`PLAN`** — Claim register, fit scoring, and minimal high-utility page mapping.
+- **`IMPLEMENT`** — Evidence-backed answer page briefs and technical crawler/HTML eligibility checks.
+- **`EVALUATE`** — Unbiased ChatGPT Search baseline testing and deliverable validation gates.
 
-Or run focused modes: `DISCOVER`, `PLAN`, `IMPLEMENT`, `EVALUATE`.
+---
 
-## Local helper commands
+## Repository Contents
+
+```text
+answer-discovery-geo/
+├── SKILL.md                        # Primary Agent Skill specification & operating protocol
+├── references/                     # Question taxonomy, source mining, technical playbook, test protocol
+├── templates/                      # Input brief, research log, claim register, question map, page brief
+├── scripts/
+│   ├── seed_questions.py           # Hypothesis question generator from an offer brief (not volume data)
+│   ├── site_readiness.py           # Read-only URL, robots.txt & HTML crawlability heuristic checker
+│   └── validate_deliverables.py    # Automated quality gates for generated GEO artifacts
+├── examples/                       # Labeled fictional sample offer & example outputs
+├── tests/                          # Python unittest suite for helper scripts
+├── RESEARCH_REPORT.md              # Methodology background and empirical citations
+└── LICENSE                         # MIT License
+```
+
+---
+
+## Installation
+
+Copy the `answer-discovery-geo` directory into your agent harness's skills directory:
+
+| Agent Harness | Global Path | Repo-Local Path |
+| :--- | :--- | :--- |
+| **Claude Code** | `~/.claude/skills/answer-discovery-geo/` | `.claude/skills/answer-discovery-geo/` |
+| **Codex** | `${CODEX_HOME:-$HOME/.codex}/skills/answer-discovery-geo/` | `.agents/skills/answer-discovery-geo/` |
+| **Antigravity / Other** | Your harness's configured Agent Skills directory | `.agents/skills/answer-discovery-geo/` |
+
+---
+
+## Usage
+
+### Prompting Your Agent
+
+> Use `answer-discovery-geo` in `FULL` mode. Our offering is `[describe capabilities and verifiable proof]`. Audience: `[role / location / language]`. Find evidence-backed unbranded questions and current alternatives, score honest fit, plan minimal useful pages, audit OpenAI SearchBot access, and establish a ChatGPT Search baseline. Do not treat generated question hypotheses as search-volume data and do not claim live recommendations without testing.
+
+### Local Helper CLI (Zero External Dependencies)
+
+All helper scripts run on the **Python 3 standard library** — no `pip install` required:
+
 ```bash
-python scripts/seed_questions.py examples/fictional-offer.json --output /tmp/question-seeds.csv
-python scripts/site_readiness.py https://example.org --json /tmp/eligibility.json
-python scripts/validate_deliverables.py /path/to/project-geo-output
+# Generate hypothesis question seeds from a structured offer brief
+python scripts/seed_questions.py examples/fictional-offer.json --output question-seeds.csv
+
+# Run read-only URL, robots.txt, and HTML readiness heuristics
+python scripts/site_readiness.py https://example.org --json eligibility.json
+
+# Validate a completed GEO deliverable folder against quality gates
+python scripts/validate_deliverables.py /path/to/geo-project
+
+# Run the unit test suite
 python -m unittest discover -s tests -v
 ```
 
-Scripts use Python standard library. Live website analysis and ChatGPT search require appropriate network/tools access; scripts cannot measure or manipulate ChatGPT ranking. Website checks must not be treated as proof of indexing or visibility.
+### Standard Deliverable Output
 
-## Deliverable structure per research run
 ```text
 geo-project/
-  01-offer-and-claims.csv
-  02-question-map.csv
-  03-opportunities.csv
-  04-page-briefs.md
-  05-technical-audit.md
-  06-chatgpt-evaluations.csv
-  07-action-plan.md
-  08-research-log.md
+├── 01-offer-and-claims.csv
+├── 02-question-map.csv
+├── 03-opportunities.csv
+├── 04-page-briefs.md
+├── 05-technical-audit.md
+├── 06-chatgpt-evaluations.csv
+├── 07-action-plan.md
+└── 08-research-log.md
 ```
 
-### Important limits
-- There is no publicly documented formula that ensures a ChatGPT recommendation.
-- Bing's AI Performance is **not** a direct ChatGPT dashboard.
-- An agent-generated question bank is a **hypothesis set**, not verified recurring user questions or search-volume data.
-- `llms.txt` is not required for Google Search visibility; don't prioritize it over crawlable and helpful pages.
-- Focus on accurate, differentiating evidence and buyer utility rather than synthetic mention farms or mass programmatic landing pages.
+---
+
+## Methodological Guardrails
+
+- **No black-box ranking guarantees:** There is no publicly documented formula that guarantees a ChatGPT recommendation.
+- **Separate telemetry properly:** Bing AI Performance data is not a direct ChatGPT Search dashboard.
+- **Hypotheses ≠ search volume:** Agent-generated question banks are starting hypotheses until validated against real buyer conversations and search evidence.
+- **Crawlability over gimmicks:** Prioritize clean, crawlable, evidence-backed answer pages over `llms.txt` hype or mass programmatic landing pages.
+
+---
+
+## License
+
+MIT License — Copyright (c) 2026 [Syed Mahi](https://syedmahi.me). See [LICENSE](LICENSE) for details.
